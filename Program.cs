@@ -45,12 +45,24 @@ internal class Program
                 break;
 
             case "*":
-                ergebnis = 0;
+                ergebnis = MulDiv.Multiply(zahl1, zahl2);
                 break;
 
             case "/":
-                ergebnis = 0;
+                try
+                {
+                    ergebnis = MulDiv.Divide(zahl1, zahl2);
+                }
+                catch (DivideByZeroException)
+                {
+                    Console.WriteLine("Fehler: Division durch Null ist nicht erlaubt.");
+                    return;
+                }
                 break;
+
+            default:
+                Console.WriteLine("Ungültiger Operator.");
+                return;
         }
 
         Console.WriteLine("Das Ergebnis ist: " + ergebnis);
